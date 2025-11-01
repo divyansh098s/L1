@@ -1,0 +1,63 @@
+def start_chat():
+    """Initializes the chatbot and gets the user's name."""
+    print("---")
+    print("👋 Hello! I Am AI Bot. What's Your Name?: ")
+    name = input()
+    print(f"✨ Nice To Meet You, {name}!")
+    return name
+
+def handle_emotion(name):
+    """Handles emotion-based responses with multiple options."""
+    print("---")
+    print(f"How Are You Feeling Today, {name}? (Enter one: **happy/sad/tired**): ")
+    mood = input().lower().strip()
+
+    if mood == "happy":
+        print("😄 That's wonderful news! What made you feel so great today?")
+    elif mood == "sad":
+        print("😔 I'm truly sorry to hear that. Remember, it's okay to feel sad. Is there anything you'd like to talk about to take your mind off things?")
+    elif mood == "tired":
+        print("😴 It sounds like you need a break! Make sure to take some time to rest.")
+    else:
+        print("🤔 I see. Sometimes it's hard to put feelings into words. Let's talk about something else.")
+
+def handle_topic(name):
+    """Offers and handles additional conversation topics."""
+    print("---")
+    print(f"What would you like to chat about now, {name}?")
+    print("Choose a topic: **1** (Facts) or **2** (A Joke):")
+    topic_choice = input().strip()
+
+    if topic_choice == "1":
+        print("🔬 Here's a fun fact: The shortest war in history lasted only 38 to 45 minutes (between Britain and Zanzibar in 1896).")
+    elif topic_choice == "2":
+        print("😆 Why don't scientists trust atoms? Because they make up everything!")
+    else:
+        print("🤷‍♂️ I don't have information on that topic, but I hope you enjoyed the other choices!")
+
+
+
+user_name = start_chat()
+chatting = True
+
+while chatting:
+    
+    handle_emotion(user_name)
+
+    
+    handle_topic(user_name)
+
+    print("---")
+    print(f"We've covered a lot, {user_name}!")
+    print("Would you like to chat again or say goodbye? (**repeat/end**): ")
+    action = input().lower().strip()
+
+    if action == "end":
+        print(f"It was nice chatting with you, {user_name}. **Goodbye!** 👋")
+        chatting = False  # This exits the while loop
+    elif action == "repeat":
+        print("👍 Great! Let's start a new round of conversation.")
+        # Loop continues to the next iteration
+    else:
+        print("I didn't quite catch that. I'll assume you want to end the chat. **Goodbye!** 👋")
+        chatting = False
